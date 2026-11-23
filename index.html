@@ -4,39 +4,82 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мой адаптивный проект — КТ3</title>
-    <link rel="stylesheet" href="stile.css">
+    <link rel="stylesheet" href="KT3.css">
 </head>
 <body>
-
-    <section class="services-section">
-        <h2 class="section-title">Мое выполнение КТ под номером 3 </h2>
+    <div class="device-switcher">
+    <button class="switcher-btn active" onclick="changeDevice('desktop', this)"> Desktop</button>
+    <button class="switcher-btn" onclick="changeDevice('laptop', this)"> Laptop</button>
+    <button class="switcher-btn" onclick="changeDevice('tablet', this)"> Tablet</button>
+    <button class="switcher-btn" onclick="changeDevice('mobile', this)"> Mobile</button>
+    </div>
+    <div class="view-simulator desktop-view" id="simulator">
         
-        <div class="cards-container">
+        <section class="services-section">
+            <h2 class="section-title">Мое выполнение КТ под номером 3 </h2>
             
-            <div class="service-card">
-                <div class="icon-wrapper icon-blue">
-                    <img src="images/images.jpg" alt="Jacques Fresco">
+            <div class="cards-container">
+                
+                <div class="service-card">
+                    <div class="icon-wrapper icon-blue">
+                        <img src="images/images.jpg" alt="Jacques Fresco">
+                    </div>
+                    <h3 class="card-title">Жак Фреско 1</h3>
+                    <p class="card-text">Загадка от Жака Фреско. На размышление дается 10 секунд.</p>
                 </div>
-                <h3 class="card-title">Жак Фреско</h3>
-                <p class="card-text">
-                    Загадка от Жака Фреско. 
-                    Если вы не успели построить ресурсоориентированную экономику, то ответ всегда один — ладно.
-                </p>
-            </div>
 
-            <div class="service-card">
-                <div class="icon-wrapper icon-darkblue">
-                    <img src="images/Без названия (10).jpg" alt="Wise Man">
+                <div class="service-card">
+                    <div class="icon-wrapper icon-darkblue">
+                        <img src="images/Без названия (10).jpg" alt="Wise Man">
+                    </div>
+                    <h3 class="card-title">Канфуций 2</h3>
+                    <p class="card-text">Древнекитайская мудрость гласит: сохраняйте спокойствие духа.</p>
                 </div>
-                <h3 class="card-title">Конфуций</h3>
-                <p class="card-text">
-                    Древнекитайская мудрость гласит: часы все равно показывают время, даже если они сломаны дважды в день. 
-                    Неважно, сколько сейчас минут, главное — сохранять спокойствие духа.
-                </p>
+
+                <div class="service-card">
+                    <div class="icon-wrapper icon-blue">
+                        <img src="images/images.jpg" alt="Jacques Fresco">
+                    </div>
+                    <h3 class="card-title">Жак Фреско 3</h3>
+                    <p class="card-text">Загадка от Жака Фреско. На размышление дается 10 секунд.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon-wrapper icon-darkblue">
+                        <img src="images/Без названия (10).jpg" alt="Wise Man">
+                    </div>
+                    <h3 class="card-title">Канфуций 4</h3>
+                    <p class="card-text">Древнекитайская мудрость гласит: сохраняйте спокойствие духа.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon-wrapper icon-blue">
+                        <img src="images/images.jpg" alt="Jacques Fresco">
+                    </div>
+                    <h3 class="card-title">Жак Фреско 5</h3>
+                    <p class="card-text">Загадка от Жака Фреско. На размышление дается 10 секунд.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon-wrapper icon-darkblue">
+                        <img src="images/Без названия (10).jpg" alt="Wise Man">
+                    </div>
+                    <h3 class="card-title">Канфуций 6</h3>
+                    <p class="card-text">Древнекитайская мудрость гласит: сохраняйте спокойствие духа.</p>
+                </div>
+
             </div>
+        </section>
 
-        </div>
-    </section>
-
+    </div>
+    <script>
+    function changeDevice(device, button) {
+        const simulator = document.getElementById('simulator');
+        simulator.className = 'view-simulator ' + device + '-view';
+        
+        document.querySelectorAll('.switcher-btn').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+    }
+    </script>
 </body>
 </html>
